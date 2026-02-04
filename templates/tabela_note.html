@@ -1,0 +1,54 @@
+<!-- 1. Extinde șablonul de bază -->
+{% extends "layout.html" %}
+
+<!-- 2. Setează titlul unic -->
+{% block title %}Tabela Note{% endblock %}
+
+<!-- 3. Conținutul paginii -->
+{% block content %}
+    
+    <h1>Tabela Note:</h1>
+            
+    <p>
+        <!-- Link-uri către funcțiile din app.py -->
+        <a href="{{ url_for('nou_nota') }}" role="button">Adaugă o notă nouă</a>
+        <a href="{{ url_for('index') }}" role="button" class="secondary">Home</a>
+    </p>
+    
+    <!-- Formularul trimite la funcția 'actiune_note' -->
+    <form action="{{ url_for('actiune_note') }}" method="post">
+        <table>
+            <thead>
+                <tr>
+                    <th>Mark:</th>
+                    <th>IdNota:</th>
+                    <th>Nume Student:</th>
+                    <th>Prenume Student:</th>
+                    <th>Denumire Curs:</th>
+                    <th>Nota:</th>
+                    <th>Data Notei:</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Iterăm prin lista 'note' trimisă de funcția vedeNote() -->
+                {% for nota in note %}
+                <tr>
+                    <td><input type="checkbox" name="primarykey" value="{{ nota.IdNota }}" /></td>
+                    <td>{{ nota.IdNota }}</td>
+                    <td>{{ nota.nume }}</td>
+                    <td>{{ nota.prenume }}</td>
+                    <td>{{ nota.denumire }}</td>
+                    <td>{{ nota.nota }}</td>
+                    <td>{{ nota.datanota }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <p>
+            <input type="submit" name="actiune" value="Modifica Linia Marcata">
+            <input type="submit" name="actiune" value="Sterge Liniile Marcate" class="secondary">
+        </p>
+    </form>
+    
+{% endblock %}

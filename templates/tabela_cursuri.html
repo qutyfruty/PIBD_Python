@@ -1,0 +1,52 @@
+<!-- 1. Extinde șablonul de bază -->
+{% extends "layout.html" %}
+
+<!-- 2. Setează titlul unic -->
+{% block title %}Tabela Cursuri{% endblock %}
+
+<!-- 3. Conținutul paginii -->
+{% block content %}
+    
+    <h1>Tabela Cursuri:</h1>
+            
+    <p>
+        <!-- Link-uri către funcțiile din app.py -->
+        <a href="{{ url_for('nou_curs') }}" role="button">Adaugă un curs nou</a>
+        <a href="{{ url_for('index') }}" role="button" class="secondary">Home</a>
+    </p>
+    
+    <!-- Formularul trimite la funcția 'actiune_curs' -->
+    <form action="{{ url_for('actiune_curs') }}" method="post">
+        <table>
+            <thead>
+                <tr>
+                    <th>Mark:</th>
+                    <th>IdCurs:</th>
+                    <th>Denumire:</th>
+                    <th>Sala:</th>
+                    <th>Anul:</th>
+                    <th>Semestrul:</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Iterăm prin lista 'cursuri' trimisă din app.py -->
+                {% for curs in cursuri %}
+                <tr>
+                    <td><input type="checkbox" name="primarykey" value="{{ curs.IdCurs }}" /></td>
+                    <td>{{ curs.IdCurs }}</td>
+                    <td>{{ curs.denumire }}</td>
+                    <td>{{ curs.sala }}</td>
+                    <td>{{ curs.anul }}</td>
+                    <td>{{ curs.semestrul }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <p>
+            <input type="submit" name="actiune" value="Modifica Linia Marcata">
+            <input type="submit" name="actiune" value="Sterge Liniile Marcate" class="secondary">
+        </p>
+    </form>
+    
+{% endblock %}

@@ -1,0 +1,30 @@
+<!-- 1. Extinde șablonul de bază -->
+{% extends "layout.html" %}
+
+<!-- 2. Setează titlul unic -->
+{% block title %}Adaugă Student Nou{% endblock %}
+
+<!-- 3. Conținutul paginii -->
+{% block content %}
+    
+    <h1>Adăugare Student Nou</h1>
+    
+    <!-- Formularul trimite la funcția 'nou_student' din app.py (metoda POST) -->
+    <form action="{{ url_for('nou_student') }}" method="post">
+        
+        <!-- Am înlocuit tabelul cu o structură semantică (label + input) -->
+        <label for="nume">Nume Student:</label>
+        <input type="text" id="nume" name="nume" required>
+
+        <label for="prenume">Prenume Student:</label>
+        <input type="text" id="prenume" name="prenume" required>
+
+        <label for="specializare">Specializare:</label>
+        <input type="text" id="specializare" name="specializare" required>
+        
+        <!-- Butoanele -->
+        <input type="submit" value="Adaugă studentul">
+        <a href="{{ url_for('tabela_studenti') }}" role="button" class="secondary">Anulează</a>
+    </form>
+    
+{% endblock %}

@@ -1,0 +1,31 @@
+<!-- 1. Extinde șablonul de bază -->
+{% extends "layout.html" %}
+
+<!-- 2. Setează titlul unic -->
+{% block title %}Adaugă Curs Nou{% endblock %}
+
+<!-- 3. Conținutul paginii -->
+{% block content %}
+    
+    <h1>Adăugare Curs Nou</h1>
+    
+    <!-- Formularul trimite la funcția 'nou_curs' din app.py (metoda POST) -->
+    <form action="{{ url_for('nou_curs') }}" method="post">
+        
+        <label for="denumire">Denumire Curs:</label>
+        <input type="text" id="denumire" name="denumire" required>
+
+        <label for="sala">Sala:</label>
+        <input type="text" id="sala" name="sala" required>
+
+        <label for="anul">Anul:</label>
+        <input type="text" id="anul" name="anul" required>
+        
+        <label for="semestrul">Semestrul:</label>
+        <input type="text" id="semestrul" name="semestrul" required>
+        
+        <input type="submit" value="Adaugă cursul">
+        <a href="{{ url_for('tabela_cursuri') }}" role="button" class="secondary">Anulează</a>
+    </form>
+    
+{% endblock %}

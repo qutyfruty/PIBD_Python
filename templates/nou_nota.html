@@ -1,0 +1,51 @@
+<!-- 1. Extinde șablonul de bază -->
+{% extends "layout.html" %}
+
+<!-- 2. Setează titlul unic -->
+{% block title %}Adaugă Notă Nouă{% endblock %}
+
+<!-- 3. Conținutul paginii -->
+{% block content %}
+    
+    <h1>Adăugare Notă Nouă</h1>
+    
+    <!-- Formularul trimite la funcția 'nou_nota' din app.py (metoda POST) -->
+    <form action="{{ url_for('nou_nota') }}" method="post">
+        
+        <label for="IdStudent">Selectați Studentul:</label>
+        <select id="IdStudent" name="IdStudent" required>
+            <option value="" disabled selected>Alege un student...</option>
+            <!-- 
+              Iterăm prin lista 'studenti' trimisă din app.py 
+            -->
+            {% for student in studenti %}
+                <option value="{{ student.IdStudent }}">
+                    {{ student.nume }} {{ student.prenume }} (ID: {{ student.IdStudent }})
+                </option>
+            {% endfor %}
+        </select>
+
+        <label for="IdCurs">Selectați Cursul:</label>
+        <select id="IdCurs" name="IdCurs" required>
+            <option value="" disabled selected>Alege un curs...</option>
+            <!-- 
+              Iterăm prin lista 'cursuri' trimisă din app.py 
+            -->
+            {% for curs in cursuri %}
+                <option value="{{ curs.IdCurs }}">
+                    {{ curs.denumire }} (ID: {{ curs.IdCurs }})
+                </option>
+            {% endfor %}
+        </select>
+        
+        <label for="nota">Nota:</label>
+        <input type="text" id="nota" name="nota" required>
+        
+        <label for="datanota">Data Notei (YYYY-MM-DD):</label>
+        <input type="text" id="datanota" name="datanota" placeholder="ex: 2025-01-30" required>
+
+        <input type="submit" value="Adaugă nota">
+        <a href="{{ url_for('tabela_note') }}" role="button" class="secondary">Anulează</a>
+    </form>
+    
+{% endblock %}

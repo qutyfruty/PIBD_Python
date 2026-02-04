@@ -1,0 +1,34 @@
+<!-- 1. Extinde șablonul de bază -->
+{% extends "layout.html" %}
+
+<!-- 2. Setează titlul unic -->
+{% block title %}Modifică Curs{% endblock %}
+
+<!-- 3. Conținutul paginii -->
+{% block content %}
+    
+    <h1>Modificare Curs</h1>
+    
+    <!-- Formularul trimite la funcția 'modifica_curs' (metoda POST) -->
+    <form action="{{ url_for('modifica_curs', id=curs.IdCurs) }}" method="post">
+        
+        <label for="IdCurs">IdCurs</label>
+        <input type="text" id="IdCurs" name="IdCurs" value="{{ curs.IdCurs }}" readonly>
+
+        <label for="denumire">Denumire Curs:</label>
+        <input type="text" id="denumire" name="denumire" value="{{ curs.denumire }}" required>
+
+        <label for="sala">Sala:</label>
+        <input type="text" id="sala" name="sala" value="{{ curs.sala }}" required>
+
+        <label for="anul">Anul:</label>
+        <input type="text" id="anul" name="anul" value="{{ curs.anul }}" required>
+        
+        <label for="semestrul">Semestrul:</label>
+        <input type="text" id="semestrul" name="semestrul" value="{{ curs.semestrul }}" required>
+        
+        <input type="submit" value="Salvează Modificările">
+        <a href="{{ url_for('tabela_cursuri') }}" role="button" class="secondary">Anulează</a>
+    </form>
+    
+{% endblock %}

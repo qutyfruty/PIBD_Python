@@ -1,0 +1,29 @@
+<!-- 1. Spunem că extindem șablonul de bază -->
+{% extends "layout.html" %}
+
+<!-- 2. Setăm titlul unic pentru această pagină -->
+{% block title %}Index Proiect{% endblock %}
+
+<!-- 3. Acesta este conținutul care va fi injectat în layout.html -->
+{% block content %}
+
+    <h1>Registru Facultate</h1>
+    <p>Selectați tabela pe care doriți să o administrați:</p>
+
+    <table>
+        <tr>
+            <!-- 
+              Folosim url_for() pentru a crea link-uri către funcțiile 
+              Python (def tabela_studenti, etc.) din app.py
+            -->
+            <td><a href="{{ url_for('tabela_studenti') }}" role="button">Administrare Studenți</a></td>
+        </tr>
+        <tr>
+            <td><a href="{{ url_for('tabela_cursuri') }}" role="button">Administrare Cursuri</a></td>
+        </tr>
+        <tr>
+            <td><a href="{{ url_for('tabela_note') }}" role="button">Administrare Note</a></td>
+        </tr>
+    </table>
+    
+{% endblock %}

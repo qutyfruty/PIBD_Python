@@ -1,0 +1,58 @@
+<!-- 1. Spunem că această pagină extinde șablonul de bază -->
+{% extends "layout.html" %}
+
+<!-- 2. Setăm titlul unic pentru această pagină -->
+{% block title %}Tabela Studenți{% endblock %}
+
+<!-- 3. Acesta este conținutul care va fi injectat în layout.html -->
+{% block content %}
+    
+    <h1>Tabela Studenți:</h1>
+            
+    <p>
+        <!-- Folosim url_for() pentru a genera link-uri către funcțiile din app.py -->
+        <a href="{{ url_for('nou_student') }}" role="button">Adaugă un student nou</a>
+        <a href="{{ url_for('index') }}" role="button" class="secondary">Home</a>
+    </p>
+    
+    <!-- Formularul trimite la funcția 'actiune_student' din app.py -->
+    <form action="{{ url_for('actiune_student') }}" method="post">
+        <table>
+            <thead>
+                <tr>
+                    <th>Mark:</th>
+                    <th>IdStudent:</th>
+                    <th>Nume:</th>
+                    <th>Prenume:</th>
+                    <th>Specializare:</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- 
+                  Bucla "for" (echivalentul 'while(rs.next())') 
+                  Iterăm prin lista 'studenti' trimisă din app.py
+                -->
+                {% for student in studenti %}
+                <tr>
+                    <td><input type="checkbox" name="primarykey" value="{{ student.IdStudent }}" /></td>
+                    <!-- 
+                      Afișăm datele (echivalentul '<%= rs.getInt(...) %>') 
+                      Folosim sintaxa cu '.' (ex: student.nume) 
+                      deoarece cursorul returnează dicționare.
+                    -->
+                    <td>{{ student.IdStudent }}</td>
+                    <td>{{ student.nume }}</td>
+                    <td>{{ student.prenume }}</td>
+                    <td>{{ student.specializare }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <p>
+            <input type="submit" name="actiune" value="Modifica Linia Marcata">
+            <input type="submit" name="actiune" value="Sterge Liniile Marcate" class="secondary">
+        </p>
+    </form>
+    
+{% endblock %}

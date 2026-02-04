@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    
+    <!-- Titlul va fi definit de fiecare pagină "copil" -->
+    <title>{% block title %}Proiect Baze de Date{% endblock %}</title>
+</head>
+<body>
+    
+    <!-- Container-ul principal, definit o singură dată -->
+    <main class="container">
+    
+        <!-- 
+          LOGICA PENTRU AFIȘAREA MESAJELOR (flash)
+          Acest cod verifică dacă app.py a trimis vreun mesaj.
+        -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <!-- 
+                      Folosim un tag <article> pentru a afișa mesajul.
+                    -->
+                    {% if category == 'error' %}
+                        <article aria-invalid="true">
+                            <strong>Eroare:</strong> {{ message }}
+                        </article>
+                    {% else %}
+                        <article>
+                            <strong>Succes:</strong> {{ message }}
+                        </article>
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- 
+          BLOCUL DE CONȚINUT
+        -->
+        {% block content %}{% endblock %}
+
+    </main>
+</body>
+</html>
